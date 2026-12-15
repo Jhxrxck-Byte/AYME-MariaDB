@@ -1,0 +1,44 @@
+{
+  "name": "ayme-mariadb",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "start:cpanel": "node server.js",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:check": "node scripts/db-check.mjs --env=development",
+    "db:check:prod": "node scripts/db-check.mjs --env=production",
+    "db:migrate": "node scripts/db-migrate.mjs --env=development",
+    "db:status": "node scripts/db-migrate.mjs --env=development --status",
+    "db:status:prod": "node scripts/db-migrate.mjs --env=production --status"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "gsap": "^3.15.1",
+    "mariadb": "^3.5.5",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^10.0.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.0"
+  }
+}
