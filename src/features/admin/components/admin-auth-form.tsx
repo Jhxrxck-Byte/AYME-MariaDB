@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 
 type AuthMode = "login" | "initialize";
 
@@ -22,7 +23,7 @@ export function AdminAuthForm({ mode }: { mode: AuthMode }) {
     setPending(true);
     try {
       const response = await fetch(
-        mode === "login" ? "/api/auth/login" : "/api/auth/initialize",
+        withBasePath(mode === "login" ? "/api/auth/login" : "/api/auth/initialize"),
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -68,7 +69,7 @@ export function AdminAuthForm({ mode }: { mode: AuthMode }) {
       <section className="adm-auth-card">
         <Link className="adm-auth-brand" href="/">
           <Image
-            src="/images/logo/ayme-logo.png"
+            src={withBasePath("/images/logo/ayme-logo.png")}
             alt="AYME Broaster"
             width={76}
             height={76}

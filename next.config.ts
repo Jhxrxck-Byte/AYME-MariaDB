@@ -37,6 +37,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  basePath: "/ayme",
+  output: "standalone",
   poweredByHeader: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {

@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
+import { BASE_PATH } from "@/lib/base-path";
 import { cleanupExpiredAuthRecords } from "@/lib/auth/login-throttle";
 import { execute, query } from "@/lib/db/pool";
 import { toUtcDateTimeString } from "@/lib/time/lima";
@@ -32,7 +33,7 @@ export function buildSessionCookieOptions(maxAge = SESSION_DURATION_SECONDS) {
     httpOnly: true,
     secure: isProd ? true : !allowInsecureDev,
     sameSite: "lax" as const,
-    path: "/",
+    path: BASE_PATH,
     maxAge,
   };
 }

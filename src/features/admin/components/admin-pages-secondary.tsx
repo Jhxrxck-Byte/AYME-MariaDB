@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { useAdmin } from "@/features/admin/admin-context";
 import {
   Badge,
@@ -567,7 +568,9 @@ function ReportsPage() {
     if (!validRange) return;
     let active = true;
     fetch(
-      `/api/admin/reports?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+      withBasePath(
+        `/api/admin/reports?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+      ),
       { cache: "no-store" },
     )
       .then(async (response) => {

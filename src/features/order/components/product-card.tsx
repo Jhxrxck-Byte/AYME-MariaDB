@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 import type { MenuItem } from "@/lib/catalog/defaults";
 import { formatPrice } from "@/features/order/lib/order-message";
 import { QuantityStepper } from "@/features/order/components/quantity-stepper";
@@ -18,7 +19,7 @@ export function ProductCard({
     <article className="order-product-card">
       <div className="order-product-image">
         <Image
-          src={product.image}
+          src={withBasePath(product.image)}
           alt={product.name}
           fill
           sizes="(max-width: 700px) 76px, (max-width: 1100px) 90px, 110px"

@@ -58,6 +58,7 @@ Dado que el plan puede no tener terminal SSH habilitada en cPanel:
    - **Application startup file:** `server.js`.
 4. En la sección **Environment variables** de la aplicación Node.js en cPanel, define:
    - `NODE_ENV=production`
+   - `npm_config_omit=dev` *(evita instalar `eslint`, `typescript`, `vitest`, `tailwindcss` y `@types/*` en `nodevenv`, ahorrando cientos de MB)*
    - `APP_ORIGIN=https://tudominio.com`
    - `DB_HOST=127.0.0.1` *(conexión interna segura dentro del servidor cPanel)*
    - `DB_PORT=3306`
@@ -68,6 +69,7 @@ Dado que el plan puede no tener terminal SSH habilitada en cPanel:
    - `APP_TIMEZONE=America/Lima`
    - `INITIAL_ADMIN_SETUP_TOKEN` (token aleatorio de 32+ caracteres solo para la creación inicial)
 5. Ejecuta **Run NPM Install** en la UI de cPanel (si subiste código fuente sin `node_modules`) y presiona **Restart**.
+6. *(Opcional para ahorrar cuota)* En **Administrador de archivos → Mostrar archivos ocultos**, elimina `~/.npm/_cacache` tras instalar dependencias y nunca subas `.next/cache` (`~55 MB`). Si compilas con `output: "standalone"` en Linux x64, puedes copiar `public/` y `.next/static/` dentro de `.next/standalone/` para evitar `nodevenv` pesado.
 
 ## 4. Inicialización del primer administrador y verificación post-despliegue
 

@@ -19,6 +19,8 @@ tsconfig.tsbuildinfo
 # Testing and logs
 /coverage/
 *.log
+*.zip
+/deploy-cpanel/
 npm-debug.log*
 .DS_Store
 Thumbs.db

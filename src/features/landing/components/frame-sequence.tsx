@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 
 type FrameSequenceProps = {
   frames: string[];
@@ -121,7 +122,7 @@ export function FrameSequence({
         if (index === currentFrame) draw(image);
       };
       image.onerror = () => pending.delete(index);
-      image.src = frames[index];
+      image.src = withBasePath(frames[index]);
     };
 
     const showFrame = (value: number) => {

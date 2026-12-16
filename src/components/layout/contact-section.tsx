@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/base-path";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_HOURS,
@@ -25,7 +26,7 @@ export function ContactSection({ settings }: { settings?: RestaurantSettings }) 
           <div className="contact-identity">
             <span className="contact-logo">
               <Image
-                src="/images/logo/ayme-logo.png"
+                src={withBasePath("/images/logo/ayme-logo.png")}
                 alt="AYME Broaster"
                 fill
                 sizes="160px"
@@ -104,7 +105,7 @@ export function ContactSection({ settings }: { settings?: RestaurantSettings }) 
           </span>
           <div className="map-card">
             <Image
-              src="/images/backgrounds/ayme-location-map.png"
+              src={withBasePath("/images/backgrounds/ayme-location-map.png")}
               alt="Mapa ilustrativo de AYME Broaster junto al Parque de los Fundadores, con las avenidas Bolívar, Gálvez, Miguel Grau y San Martín."
               fill
               sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 960px) 88vw, 48vw"

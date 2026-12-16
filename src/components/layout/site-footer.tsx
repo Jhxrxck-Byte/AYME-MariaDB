@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/base-path";
 import {
   BUSINESS_HOURS,
   MAPS_URL,
@@ -22,7 +23,7 @@ export function SiteFooter({ settings }: { settings?: RestaurantSettings }) {
         <div className="footer-brand">
           <span className="footer-logo">
             <Image
-              src="/images/logo/ayme-logo.png"
+              src={withBasePath("/images/logo/ayme-logo.png")}
               alt="AYME Broaster"
               fill
               sizes="170px"

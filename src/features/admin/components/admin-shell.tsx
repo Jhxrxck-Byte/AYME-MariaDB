@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { useAdmin } from "@/features/admin/admin-context";
 import { Icon, roleText } from "@/features/admin/components/admin-ui";
 import type { AdminModuleId, AdminRole } from "@/types/admin";
@@ -51,7 +52,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   ).length;
 
   const logout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await fetch(withBasePath("/api/auth/logout"), { method: "POST" });
     router.replace("/admin/login");
     router.refresh();
   };
@@ -77,7 +78,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           >
             <span className="adm-logo-wrap">
               <Image
-                src="/images/logo/ayme-logo.png"
+                src={withBasePath("/images/logo/ayme-logo.png")}
                 alt="AYME"
                 width={64}
                 height={64}

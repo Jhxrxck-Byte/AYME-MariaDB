@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 import type { OrderLine, SelectedAddonLine } from "@/features/order/types";
 import { formatPrice } from "@/features/order/lib/order-message";
 import { QuantityStepper } from "@/features/order/components/quantity-stepper";
@@ -120,7 +121,7 @@ export function OrderCart({
           items.map(({ product, quantity }) => (
             <article className="order-cart-line" key={product.id}>
               <div className="order-cart-line-image">
-                <Image src={product.image} alt="" fill sizes="58px" />
+                <Image src={withBasePath(product.image)} alt="" fill sizes="58px" />
               </div>
               <div className="order-cart-line-copy">
                 <h3>{product.name}</h3>

@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { ProductCategory } from "@/lib/catalog/defaults";
+import { withBasePath } from "@/lib/base-path";
 import { WHATSAPP_NUMBER } from "@/lib/catalog/defaults";
 import { OrderCart } from "@/features/order/components/order-cart";
 import { OrderReviewDialog } from "@/features/order/components/order-review-dialog";
@@ -252,7 +253,7 @@ export function OrderPageClient({
     }
 
     try {
-      const response = await fetch("/api/orders", {
+      const response = await fetch(withBasePath("/api/orders"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

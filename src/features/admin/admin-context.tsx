@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
+import { withBasePath } from "@/lib/base-path";
 import type {
   AddonType,
   AdminData,
@@ -132,7 +133,7 @@ export function AdminProvider({
       ? { "If-None-Match": etagRef.current }
       : {};
     const response = await fetch(
-      `/api/admin/state?module=${encodeURIComponent(module)}`,
+      withBasePath(`/api/admin/state?module=${encodeURIComponent(module)}`),
       { cache: "no-store", headers },
     );
     if (response.status === 304) {
@@ -175,7 +176,7 @@ export function AdminProvider({
       successMessage: string,
     ) => {
       try {
-        const response = await fetch(path, {
+        const response = await fetch(withBasePath(path), {
           method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),

@@ -64,6 +64,25 @@ describe("Security hardening controls", () => {
     expect(opts.httpOnly).toBe(true);
     expect(opts.secure).toBe(true);
     expect(opts.sameSite).toBe("lax");
+    expect(opts.path).toBe("/ayme");
+  });
+
+  it("prefixes local assets and APIs with /ayme without duplicating or altering external URLs", async () => {
+    const { withBasePath } = await import("@/lib/base-path");
+    expect(withBasePath("/api/orders")).toBe("/ayme/api/orders");
+    expect(withBasePath("/images/logo/ayme-logo.png")).toBe(
+      "/ayme/images/logo/ayme-logo.png",
+    );
+    expect(withBasePath("/sequences/landing/menu/000.jpg")).toBe(
+      "/ayme/sequences/landing/menu/000.jpg",
+    );
+    expect(withBasePath("/ayme/api/orders")).toBe("/ayme/api/orders");
+    expect(withBasePath("https://wa.me/51955362234")).toBe(
+      "https://wa.me/51955362234",
+    );
+    expect(withBasePath("data:image/png;base64,AAA")).toBe(
+      "data:image/png;base64,AAA",
+    );
   });
 
   it("rejects insecure remote MariaDB connections even if DB_ALLOW_INSECURE_REMOTE=true", () => {

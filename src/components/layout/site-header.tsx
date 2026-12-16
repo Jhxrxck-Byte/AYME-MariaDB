@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { withBasePath } from "@/lib/base-path";
 import { navSections } from "@/lib/catalog/defaults";
 
 export function SiteHeader() {
@@ -30,7 +31,7 @@ export function SiteHeader() {
         >
           <span className="brand-logo">
             <Image
-              src="/images/logo/ayme-logo.png"
+              src={withBasePath("/images/logo/ayme-logo.png")}
               alt="AYME Broaster"
               fill
               priority

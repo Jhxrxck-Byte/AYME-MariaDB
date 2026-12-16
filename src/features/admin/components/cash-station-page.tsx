@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { useAdmin } from "@/features/admin/admin-context";
 import {
   Badge,
@@ -434,7 +435,7 @@ export function CashStationPage() {
                 <article className="adm-cash-product" key={product.id}>
                   <div className="adm-cash-product-image">
                     <Image
-                      src={product.image}
+                      src={withBasePath(product.image)}
                       alt=""
                       fill
                       sizes="72px"
@@ -640,7 +641,7 @@ export function CashStationPage() {
                             {productImage ? (
                               <div className="adm-cash-product-thumb">
                                 <Image
-                                  src={productImage}
+                                  src={withBasePath(productImage)}
                                   alt={item.name}
                                   width={68}
                                   height={68}
@@ -906,7 +907,7 @@ export function CashStationPage() {
                             >
                               <div className="adm-cash-product-thumb">
                                 <Image
-                                  src={product.image}
+                                  src={withBasePath(product.image)}
                                   alt={product.name}
                                   width={68}
                                   height={68}

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { useAdmin } from "@/features/admin/admin-context";
 const CashStationPage = dynamic(
   () =>
@@ -1343,7 +1344,7 @@ function ProductsPage() {
           >
             <div className="adm-product-image">
               <Image
-                src={product.image}
+                src={withBasePath(product.image)}
                 alt={product.name}
                 fill
                 sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 250px"

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactSection } from "@/components/layout/contact-section";
 import { FrameSequence } from "@/features/landing/components/frame-sequence";
+import { withBasePath } from "@/lib/base-path";
 import { sequences, type ProductCategory } from "@/lib/catalog/defaults";
 import { formatPen } from "@/lib/finance/money";
 import type { RestaurantSettings } from "@/types/admin";
@@ -136,7 +137,7 @@ export function HomePage({ categories, settings }: HomePageProps) {
           {categoryShowcase.map((card) => (
             <Link className="category-card" href={card.href} key={card.id}>
               <Image
-                src={card.image}
+                src={withBasePath(card.image)}
                 alt={card.title}
                 fill
                 sizes="(max-width: 700px) 100vw, 33vw"
@@ -180,7 +181,7 @@ export function HomePage({ categories, settings }: HomePageProps) {
             <article className="featured-card" key={product.id}>
               <div className="featured-card-media">
                 <Image
-                  src={product.image}
+                  src={withBasePath(product.image)}
                   alt={product.name}
                   fill
                   sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 33vw"
